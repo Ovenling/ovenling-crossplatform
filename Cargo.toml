@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["crates/ovenling-x11", "crates/ovenling-wayland", "crates/ovenling-windows"]
+
+[package]
+name = "ovenling-crossplatform"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Ovenling desktop image leases, notifications and clipboard ownership"
+publish = false
+
+[features]
+default = []
+logind = ["dep:rustix", "dep:zbus", "dep:async-io", "dep:futures-core", "dep:futures-lite", "dep:ordered-stream"]
+software-painter = ["dep:egui"]
+clipboard = [
+    "dep:ovenling-wayland", "dep:ovenling-x11", "dep:rustix",
+    "dep:wayland-client", "dep:wayland-protocols", "dep:wayland-protocols-wlr",
+]
+
+[dependencies]
+thiserror = "2"
+egui = { version = "=0.33.3", default-features = false, optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5.15.0", optional = true }
+async-io = { version = "2.6.0", optional = true }
+futures-core = { version = "0.3.32", optional = true }
+futures-lite = { version = "2.6.1", optional = true }
+ordered-stream = { version = "0.2.0", optional = true }
+ovenling-wayland = { path = "crates/ovenling-wayland", optional = true }
+ovenling-x11 = { path = "crates/ovenling-x11", optional = true }
+rustix = { version = "1.1.4", features = ["event", "fs", "net", "process", "rand"], optional = true }
+wayland-client = { version = "0.31.15", optional = true }
+wayland-protocols = { version = "0.32.13", features = ["client", "staging", "unstable"], optional = true }
+wayland-protocols-wlr = { version = "0.3.12", features = ["client"], optional = true }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+zbus = { version = "5.19.0", features = ["bus-impl"] }

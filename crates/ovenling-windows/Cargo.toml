@@ -1,0 +1,29 @@
+[package]
+name = "ovenling-windows"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Win32 desktop integration and D3D12 presentation for Ovenling"
+license = "MIT"
+publish = false
+
+[features]
+default = []
+launcher = ["windows-sys/Win32_System_Threading", "windows-sys/Win32_Security"]
+registry = ["windows-sys/Win32_System_Registry"]
+layered = ["windows-sys/Win32_Graphics_Gdi", "windows-sys/Win32_UI_WindowsAndMessaging"]
+composition = ["dep:windows"]
+dx12-27 = ["dep:wgpu27", "dep:egui33", "dep:egui-wgpu33"]
+dx12-30 = ["composition", "dep:wgpu30", "dep:egui", "dep:egui-wgpu", "dep:pollster", "dep:raw-window-handle"]
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_RemoteDesktop"] }
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Graphics_DirectComposition", "Win32_System_Com"], optional = true }
+raw-window-handle = { version = "0.6", optional = true }
+egui33 = { package = "egui", version = "=0.33.3", default-features = false, optional = true }
+egui-wgpu33 = { package = "egui-wgpu", version = "=0.33.3", default-features = false, optional = true }
+wgpu27 = { package = "wgpu", version = "27.0.1", default-features = false, features = ["std", "dx12", "wgsl"], optional = true }
+wgpu30 = { package = "wgpu", version = "30", default-features = false, features = ["std", "dx12", "wgsl"], optional = true }
+egui = { version = "=0.37.0", default-features = false, optional = true }
+egui-wgpu = { version = "=0.37.0", default-features = false, optional = true }
+pollster = { version = "1", optional = true }
